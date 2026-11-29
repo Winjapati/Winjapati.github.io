@@ -67,14 +67,56 @@
     "href": "research.html",
     "title": "Research",
     "section": "",
-    "text": "Question: Which sounds begin the roots of Proto-Indo-European? Is b really as rare as the handbooks say?\nData: Julius Pokorny’s Indogermanisches etymologisches Wörterbuch (1959), the standard 20th-century dictionary of PIE roots, from its online edition. I cleaned it into a table of 2,077 roots with Python and pandas.\nPreliminary results: I found the first sound of every root, and counted how many roots begin with each of the fifteen stops:\n\n\n\nPlace\nVoiceless\nVoiced\nVoiced aspirated\n\n\n\n\nLabial\np 133\nb 28\nbh 130\n\n\nDental\nt 108\nd 57\ndh 67\n\n\nPalatal\nk̂ 92\nĝ 22\nĝh 44\n\n\nVelar\nk 187\ng 50\ngh 57\n\n\nLabiovelar\nkʷ 24\ngʷ 36\ngʷh 12\n\n\n\nOnly 28 roots begin with b, under a quarter as many as begin with p or bh. At every other place, the voiced stop has at least half as many roots as the aspirate. The gap at the lips is real.\n\nMost of the 28 b-roots aren’t ordinary words at all: they mean things like ‘to bleat’, ‘babble’, and ‘sound of barking’. Sound-symbolic words often break the normal rules."
+    "text": "Two-page summary: Is b Really Rare? The Roots of Proto-Indo-European in Pokorny’s Dictionary (PDF) · LaTeX source"
   },
   {
-    "objectID": "research.html#current-project-roots-of-the-pie-lexicon",
-    "href": "research.html#current-project-roots-of-the-pie-lexicon",
+    "objectID": "research.html#final-project-roots-of-the-pie-lexicon",
+    "href": "research.html#final-project-roots-of-the-pie-lexicon",
     "title": "Research",
-    "section": "",
-    "text": "Question: Which sounds begin the roots of Proto-Indo-European? Is b really as rare as the handbooks say?\nData: Julius Pokorny’s Indogermanisches etymologisches Wörterbuch (1959), the standard 20th-century dictionary of PIE roots, from its online edition. I cleaned it into a table of 2,077 roots with Python and pandas.\nPreliminary results: I found the first sound of every root, and counted how many roots begin with each of the fifteen stops:\n\n\n\nPlace\nVoiceless\nVoiced\nVoiced aspirated\n\n\n\n\nLabial\np 133\nb 28\nbh 130\n\n\nDental\nt 108\nd 57\ndh 67\n\n\nPalatal\nk̂ 92\nĝ 22\nĝh 44\n\n\nVelar\nk 187\ng 50\ngh 57\n\n\nLabiovelar\nkʷ 24\ngʷ 36\ngʷh 12\n\n\n\nOnly 28 roots begin with b, under a quarter as many as begin with p or bh. At every other place, the voiced stop has at least half as many roots as the aspirate. The gap at the lips is real.\n\nMost of the 28 b-roots aren’t ordinary words at all: they mean things like ‘to bleat’, ‘babble’, and ‘sound of barking’. Sound-symbolic words often break the normal rules."
+    "section": "Final Project: Roots of the PIE Lexicon",
+    "text": "Final Project: Roots of the PIE Lexicon\nMost languages of Europe and South Asia, from Hindi to English, descend from one language: Proto-Indo-European (PIE), spoken around 6,000 years ago. No one wrote it down. Linguists reconstruct its words by comparing their descendants, like English father, Latin pater, and Sanskrit pitár-.\nHandbooks of PIE often say that its roots almost never begin with b. I asked two questions:\n\nWhich sounds begin PIE roots? Is b really as rare as the handbooks say?\nWhich branches of the family (Greek, Germanic, Hittite…) supply the evidence?"
+  },
+  {
+    "objectID": "research.html#the-data",
+    "href": "research.html#the-data",
+    "title": "Research",
+    "section": "The Data",
+    "text": "The Data\nJulius Pokorny’s Indogermanisches etymologisches Wörterbuch (1959) is the standard 20th-century dictionary of PIE roots. I used its online edition, and cleaned it into a table of 2,077 roots with Python and pandas. Each row has the root’s forms, its English meaning, and Pokorny’s evidence from the daughter languages."
+  },
+  {
+    "objectID": "research.html#methods",
+    "href": "research.html#methods",
+    "title": "Research",
+    "section": "Methods",
+    "text": "Methods\n\nOne form per root. Pokorny often lists several forms. I kept the first, and removed his notation for optional sounds, like the s-mobile in (s)kel-.\nThe first sound. Some sounds are written with more than one letter (bh, gʷ, k̂), so I checked for those before taking the first letter.\nBranches. Pokorny names languages with German abbreviations: ai. for Sanskrit, got. for Gothic, aksl. for Old Church Slavonic. I built a lookup table from 77 abbreviations to the ten branches of the family, and used regular expressions to make one True/False column per branch.\n\nTools: Python, regular expressions, pandas, matplotlib.\nHere’s the function that finds the first sound. The longest sounds go first in the list, so that gʷh- isn’t counted as gʷ:\nmulti = [\"gʷh\", \"ĝh\", \"k̂h\", \"gʷ\", \"kʷ\", \"bh\", \"dh\", \"gh\",\n         \"ph\", \"th\", \"kh\", \"k̂\", \"u̯\", \"i̯\"]\n\ndef first_sound(root):\n    for sound in multi:\n        if root.startswith(sound):\n            return sound\n    return root[0]\n\ndf[\"first_sound\"] = [first_sound(r) for r in df[\"root\"]]"
+  },
+  {
+    "objectID": "research.html#results-how-pie-roots-begin",
+    "href": "research.html#results-how-pie-roots-begin",
+    "title": "Research",
+    "section": "Results: How PIE Roots Begin",
+    "text": "Results: How PIE Roots Begin\nPIE is reconstructed with fifteen stops: voiceless (p), voiced (b), and voiced aspirated (bh), at five places in the mouth.\n\n\n\n\nPlace\nVoiceless\nVoiced\nVoiced aspirated\n\n\n\n\nLabial\np 133\nb 28\nbh 130\n\n\nDental\nt 108\nd 57\ndh 67\n\n\nPalatal\nk̂ 92\nĝ 22\nĝh 44\n\n\nVelar\nk 187\ng 50\ngh 57\n\n\nLabiovelar\nkʷ 24\ngʷ 36\ngʷh 12\n\n\n\nOnly 28 roots begin with b, under a quarter as many as begin with p or bh. At every other place, the voiced stop has at least half as many roots as the aspirate. ĝ is slightly rarer than b, at 22, but its whole row is small. The gap at the lips is real.\n\nMost of the 28 b-roots aren’t ordinary words at all. Many are sound-symbolic: ‘sheep’s bleating’, ‘to bleat’, ‘murmur, babble’, ‘sound of barking’, ‘to chat’. Words like these imitate sounds, and often break a language’s normal rules, the way English oink and zap do.\n\n\n\n\n\n\n\nNoteAll 28 b-roots\n\n\n\n\n\n\n\n\nRoot\nMeaning\n\n\n\n\nbab-, bhabh-, pap-\n‘to swell’\n\n\nbaba-\n‘barbaric speech’\n\n\nbadi̯os\n‘gold, brown’\n\n\nbaitā or paitā?\n‘goatskin’\n\n\nbak-\n‘stick, to hit’\n\n\nbal-, balbal-\n‘to shake, dance’\n\n\nbamb-\n‘a kind of noise’\n\n\nbamb-, bhambh-, pamp-, phamph-\n‘to swell’\n\n\nband-\n‘drop’\n\n\nbata-\n‘murmur, babble’\n\n\nbau\n‘sound of barking’\n\n\nbdel-\n‘to suck’\n\n\nbē, bā\n‘sheep’s bleating’\n\n\nbed-\n‘to swell?’\n\n\nbel-1\n‘to cut off’\n\n\nbel-2\n‘strong’\n\n\nbend-, bn̥d-no-\n‘spike, needle, etc.’\n\n\nb(e)u-1, bh(e)u-\n‘expr. sound of hitting’\n\n\nb(e)u-2, bh(e)ū̆-\n‘to swell, puff’\n\n\nbis-(t)li-\n‘gall’\n\n\nblat-\n‘to chat’\n\n\nblē-\n‘to bleat’\n\n\nblou- (bhlou-?), plou-\n‘flea’\n\n\nbol-\n‘tuber’\n\n\nbrangh-, brongh-?\n‘hoarse?’\n\n\nbreuq-\n‘to jump’\n\n\nbronk-\n‘to lock’\n\n\nbu-\n‘lip, kiss’\n\n\n\nMeanings are Pokorny’s English glosses. Several roots meaning ‘to swell’ come with variants in bh- and p-, which is typical of expressive words."
+  },
+  {
+    "objectID": "research.html#results-which-branches-supply-the-evidence",
+    "href": "research.html#results-which-branches-supply-the-evidence",
+    "title": "Research",
+    "section": "Results: Which Branches Supply the Evidence",
+    "text": "Results: Which Branches Supply the Evidence\n\nGermanic (71%), Balto-Slavic (68%), and Greek (64%) lead, ahead of Indo-Iranian (57%). Anatolian, the branch of Hittite, comes last, at 9%. Two or three branches per root is most common; only 27 roots are cited in all ten.\n\nNumber of roots cited in 1 to 10 branches\n\n\nBranches\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n\n\n\n\nRoots\n24\n439\n464\n318\n251\n214\n170\n104\n61\n27"
+  },
+  {
+    "objectID": "research.html#what-it-means",
+    "href": "research.html#what-it-means",
+    "title": "Research",
+    "section": "What It Means",
+    "text": "What It Means\nThe claim about b holds up: it’s far rarer than its neighbors, and the roots that do have it look like imitative words. The branch results need more care. Hittite and Tocharian were only deciphered in the early 20th century, so their low numbers are no surprise. But Germanic’s lead may say more about Pokorny than about PIE: he was a German scholar, citing dozens of Germanic dialects. And my numbers can’t tell a branch that lacks a root from one where Pokorny just didn’t cite it.\nWhat my results can’t tell you:\n\nPokorny’s choices are built in. My data is one scholar’s dictionary from 1959, not PIE itself. Many of his roots have since been revised or rejected.\nThe first form isn’t always the best form. Keeping only Pokorny’s first form, and dropping the s-mobile, moved about 80 roots from s to other sounds.\nMy abbreviation table isn’t complete. It has 23 Germanic abbreviations but only one for Armenian, and the 24 roots cited in only one branch probably include languages my table misses.\n\nNext steps: compare these counts with a modern dictionary of PIE, and look at which branches appear together in the same roots."
+  },
+  {
+    "objectID": "research.html#the-full-project",
+    "href": "research.html#the-full-project",
+    "title": "Research",
+    "section": "The Full Project",
+    "text": "The Full Project\n\nCode and write-ups: Component 1, Component 2, Component 3\nTwo-page summary (PDF)"
   },
   {
     "objectID": "research.html#other-projects",
@@ -89,12 +131,5 @@
     "title": "Research",
     "section": "Hear It Spoken",
     "text": "Hear It Spoken\nWhat does reconstructed PIE sound like? In this 2022 interview, Jackson Crawford and I talk about speaking Proto-Indo-European."
-  },
-  {
-    "objectID": "research.html#methods",
-    "href": "research.html#methods",
-    "title": "Research",
-    "section": "Methods",
-    "text": "Methods\n\nTools: Python, regular expressions, pandas, matplotlib\nMy project so far: Component 1, Component 2, Component 3"
   }
 ]

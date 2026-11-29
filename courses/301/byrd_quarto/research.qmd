@@ -2,18 +2,67 @@
 title: "Research"
 ---
 
-## Current Project: Roots of the PIE Lexicon
+::: {.note}
+**Two-page summary:** [Is *b* Really Rare? The Roots of Proto-Indo-European in Pokorny's Dictionary (PDF)](summary/byrd_iew_summary.pdf)
+· [LaTeX source](summary/byrd_iew_summary.tex)
+:::
 
-**Question:** Which sounds begin the roots of Proto-Indo-European? Is *b* really as
-rare as the handbooks say?
+## Final Project: Roots of the PIE Lexicon
 
-**Data:** Julius Pokorny's *Indogermanisches etymologisches Wörterbuch* (1959), the
-standard 20th-century dictionary of PIE roots, from its
-[online edition](https://aeb.win.tue.nl/natlang/ie/pokorny.html). I cleaned it into a
-table of 2,077 roots with Python and pandas.
+Most languages of Europe and South Asia, from Hindi to English, descend from one
+language: **Proto-Indo-European** (PIE), spoken around 6,000 years ago. No one wrote it
+down. Linguists reconstruct its words by comparing their descendants, like English
+*father*, Latin *pater*, and Sanskrit *pitár-*.
 
-**Preliminary results:** I found the first sound of every root, and counted how many
-roots begin with each of the fifteen stops:
+Handbooks of PIE often say that its roots almost never begin with *b*. I asked two
+questions:
+
+1.  Which sounds begin PIE roots? Is *b* really as rare as the handbooks say?
+2.  Which branches of the family (Greek, Germanic, Hittite...) supply the evidence?
+
+## The Data
+
+Julius Pokorny's *Indogermanisches etymologisches Wörterbuch* (1959) is the standard
+20th-century dictionary of PIE roots. I used its
+[online edition](https://aeb.win.tue.nl/natlang/ie/pokorny.html), and cleaned it into a
+table of **2,077 roots** with Python and pandas. Each row has the root's forms, its
+English meaning, and Pokorny's evidence from the daughter languages.
+
+## Methods
+
+-   **One form per root.** Pokorny often lists several forms. I kept the first, and
+    removed his notation for optional sounds, like the *s*-mobile in *(s)kel-*.
+-   **The first sound.** Some sounds are written with more than one letter (*bh*, *gʷ*,
+    *k̂*), so I checked for those before taking the first letter.
+-   **Branches.** Pokorny names languages with German abbreviations: *ai.* for Sanskrit,
+    *got.* for Gothic, *aksl.* for Old Church Slavonic. I built a lookup table from 77
+    abbreviations to the ten branches of the family, and used regular expressions to make
+    one True/False column per branch.
+
+Tools: Python, regular expressions, pandas, matplotlib.
+
+Here's the function that finds the first sound. The longest sounds go first in the list,
+so that *gʷh-* isn't counted as *gʷ*:
+
+```python
+multi = ["gʷh", "ĝh", "k̂h", "gʷ", "kʷ", "bh", "dh", "gh",
+         "ph", "th", "kh", "k̂", "u̯", "i̯"]
+
+def first_sound(root):
+    for sound in multi:
+        if root.startswith(sound):
+            return sound
+    return root[0]
+
+df["first_sound"] = [first_sound(r) for r in df["root"]]
+```
+
+## Results: How PIE Roots Begin
+
+PIE is reconstructed with fifteen stops: voiceless (*p*), voiced (*b*), and voiced
+aspirated (*bh*), at five places in the mouth.
+
+![](figures/stops.png){fig-alt="Grouped bar chart of the number of roots beginning with each of the fifteen PIE stops, by place of articulation. Labial: p 133, b 28, bh 130. Dental: t 108, d 57, dh 67. Palatal: k̂ 92, ĝ 22, ĝh 44. Velar: k 187, g 50, gh 57. Labiovelar: kʷ 24, gʷ 36, gʷh 12."}
 
 | Place      | Voiceless | Voiced  | Voiced aspirated |
 |------------|-----------|---------|------------------|
@@ -25,13 +74,97 @@ roots begin with each of the fifteen stops:
 
 Only 28 roots begin with *b*, under a quarter as many as begin with *p* or *bh*. At
 every other place, the voiced stop has at least half as many roots as the aspirate.
-The gap at the lips is real.
+*ĝ* is slightly rarer than *b*, at 22, but its whole row is small. The gap at the lips
+is real.
 
 ::: {.note}
-Most of the 28 *b*-roots aren't ordinary words at all: they mean things like 'to
-bleat', 'babble', and 'sound of barking'. Sound-symbolic words often break the normal
-rules.
+Most of the 28 *b*-roots aren't ordinary words at all. Many are **sound-symbolic**:
+'sheep's bleating', 'to bleat', 'murmur, babble', 'sound of barking', 'to chat'. Words
+like these imitate sounds, and often break a language's normal rules, the way English
+*oink* and *zap* do.
 :::
+
+::: {.callout-note collapse="true"}
+## All 28 *b*-roots
+
+| Root | Meaning |
+|---|---|
+| *bab-, bhabh-, pap-* | 'to swell' |
+| *baba-* | 'barbaric speech' |
+| *badi̯os* | 'gold, brown' |
+| *baitā or paitā?* | 'goatskin' |
+| *bak-* | 'stick, to hit' |
+| *bal-, balbal-* | 'to shake, dance' |
+| *bamb-* | 'a kind of noise' |
+| *bamb-, bhambh-, pamp-, phamph-* | 'to swell' |
+| *band-* | 'drop' |
+| *bata-* | 'murmur, babble' |
+| *bau* | 'sound of barking' |
+| *bdel-* | 'to suck' |
+| *bē, bā* | 'sheep's bleating' |
+| *bed-* | 'to swell?' |
+| *bel-1* | 'to cut off' |
+| *bel-2* | 'strong' |
+| *bend-, bn̥d-no-* | 'spike, needle, etc.' |
+| *b(e)u-1, bh(e)u-* | 'expr. sound of hitting' |
+| *b(e)u-2, bh(e)ū̆-* | 'to swell, puff' |
+| *bis-(t)li-* | 'gall' |
+| *blat-* | 'to chat' |
+| *blē-* | 'to bleat' |
+| *blou- (bhlou-?), plou-* | 'flea' |
+| *bol-* | 'tuber' |
+| *brangh-, brongh-?* | 'hoarse?' |
+| *breuq-* | 'to jump' |
+| *bronk-* | 'to lock' |
+| *bu-* | 'lip, kiss' |
+
+Meanings are Pokorny's English glosses. Several roots meaning 'to swell' come with
+variants in *bh-* and *p-*, which is typical of expressive words.
+:::
+
+## Results: Which Branches Supply the Evidence
+
+![](figures/branches.png){fig-alt="Horizontal bar chart of the share of Pokorny's roots cited in each branch: Germanic 71%, Balto-Slavic 68%, Greek 64%, Indo-Iranian 57%, Italic 54%, Celtic 49%, Armenian 26%, Albanian 18%, Tocharian 14%, Anatolian 9%."}
+
+Germanic (71%), Balto-Slavic (68%), and Greek (64%) lead, ahead of Indo-Iranian (57%).
+Anatolian, the branch of Hittite, comes last, at 9%. Two or three branches per root is
+most common; only 27 roots are cited in all ten.
+
+| Branches | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Roots | 24 | 439 | 464 | 318 | 251 | 214 | 170 | 104 | 61 | 27 |
+
+: Number of roots cited in 1 to 10 branches {.striped}
+
+## What It Means
+
+The claim about *b* holds up: it's far rarer than its neighbors, and the roots that do
+have it look like imitative words. The branch results need more care. Hittite and
+Tocharian were only deciphered in the early 20th century, so their low numbers are no
+surprise. But Germanic's lead may say more about Pokorny than about PIE: he was a German
+scholar, citing dozens of Germanic dialects. And my numbers can't tell a branch that
+*lacks* a root from one where Pokorny just didn't cite it.
+
+What my results **can't** tell you:
+
+-   **Pokorny's choices are built in.** My data is one scholar's dictionary from 1959,
+    not PIE itself. Many of his roots have since been revised or rejected.
+-   **The first form isn't always the best form.** Keeping only Pokorny's first form, and
+    dropping the *s*-mobile, moved about 80 roots from *s* to other sounds.
+-   **My abbreviation table isn't complete.** It has 23 Germanic abbreviations but only
+    one for Armenian, and the 24 roots cited in only one branch probably include
+    languages my table misses.
+
+**Next steps:** compare these counts with a modern dictionary of PIE, and look at which
+branches appear together in the same roots.
+
+## The Full Project
+
+-   Code and write-ups:
+    [Component 1](https://winjapati.github.io/courses/301/project1_example_byrd.html),
+    [Component 2](https://winjapati.github.io/courses/301/project2_example_byrd.html),
+    [Component 3](https://winjapati.github.io/courses/301/project3_example_byrd.html)
+-   [Two-page summary (PDF)](summary/byrd_iew_summary.pdf)
 
 ## Other Projects
 
@@ -64,11 +197,3 @@ I talk about speaking Proto-Indo-European.
   title="Speaking Proto-Indo-European, with Dr. Andrew Byrd"
   allowfullscreen>
 </iframe>
-
-## Methods
-
-- Tools: Python, regular expressions, pandas, matplotlib
-- My project so far:
-  [Component 1](https://winjapati.github.io/courses/301/project1_example_byrd.html),
-  [Component 2](https://winjapati.github.io/courses/301/project2_example_byrd.html),
-  [Component 3](https://winjapati.github.io/courses/301/project3_example_byrd.html)

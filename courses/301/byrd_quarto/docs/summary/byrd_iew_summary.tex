@@ -1,0 +1,133 @@
+% byrd_iew_summary.tex
+% A 2-page summary of my final project, for a general audience.
+% Compile with XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX).
+
+\documentclass[11pt,letterpaper]{article}
+
+% ---- Page and fonts ----
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Charis SIL}          % has every IPA symbol: k̂, ĝ, gʷ...
+
+% ---- Figures, tables, links ----
+\usepackage{graphicx}
+\usepackage{booktabs}             % nicer lines in tables: \toprule, \midrule, \bottomrule
+\usepackage[hidelinks]{hyperref}
+
+% ---- A little less space around headings and figures, to fit 2 pages ----
+\usepackage[compact]{titlesec}
+\usepackage{enumitem}
+\setlist{nosep}                   % no extra space between list items
+\usepackage{titling}
+\setlength{\droptitle}{-5em}   % start the title higher on the page
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt}
+
+\title{Is \textit{b} Really Rare?\\
+       \large The Roots of Proto-Indo-European in Pokorny's Dictionary}
+\author{Andrew M. Byrd\\ \small LIN 301: Computation for Linguists}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Proto-Indo-European (PIE), the unattested ancestor of languages from Hindi to
+English, is often said to have almost no words beginning with the sound \textit{b}.
+I tested this claim, and asked which branches of the family supply the evidence,
+using Python to turn Julius Pokorny's 1959 dictionary of PIE roots into a table of
+2,077 roots. Only 28 roots begin with \textit{b}, under a quarter as many as begin with
+\textit{p} or \textit{bh}, and most of them are imitative words like `to bleat'. The
+evidence comes mostly from Germanic, Balto-Slavic, and Greek, which may say as much
+about the dictionary as about the language.
+\end{abstract}
+
+\section{Introduction}
+
+Most languages of Europe and South Asia descend from Proto-Indo-European, spoken around
+6,000 years ago. No one wrote it down: linguists reconstruct its words by comparing their
+descendants, such as English \textit{father}, Latin \textit{pater}, and
+Sanskrit \textit{pitár-}. The standard collection of these reconstructions is Julius
+Pokorny's \textit{Indogermanisches etymologisches Wörterbuch} (IEW), a dictionary of PIE
+\textbf{roots}, the core parts of words.
+
+Handbooks of PIE often note that the reconstructed sound system has a gap: roots almost
+never begin with \textit{b}. I asked two questions:
+
+\begin{enumerate}
+  \item Which sounds begin PIE roots, and is \textit{b} really as rare as the handbooks say?
+  \item Which branches of the family (Greek, Germanic, Hittite\dots) does Pokorny cite as evidence?
+\end{enumerate}
+
+\section{Data and Methods}
+
+I used the \href{https://aeb.win.tue.nl/natlang/ie/pokorny.html}{online edition} of the
+IEW. With Python and \texttt{pandas}, I turned its web pages into a table with one row per
+root: 2,077 roots in all (the full report and code are on my
+\href{https://winjapati.github.io/courses/301/byrd_quarto/docs/research.html}{project website}).
+I then:
+
+\begin{itemize}
+  \item kept Pokorny's first form for each root, and removed notation for optional sounds;\footnote{%
+        Including the ``\textit{s}-mobile'': an \textit{s} that appears in some daughter
+        languages but not others. \textit{(s)kel-} counts here as a \textit{k}-root.}
+  \item found the first \textbf{sound} of each root, treating sounds written with two
+        letters, like \textit{bh}, as one sound;
+  \item built a lookup table from Pokorny's language abbreviations (\textit{gr.} for Greek,
+        \textit{got.} for Gothic\dots) to the ten branches of the family, and used regular
+        expressions to mark which branches each root is cited in.
+\end{itemize}
+
+\section{Results}
+
+\subsection{How PIE Roots Begin}
+
+PIE is reconstructed with fifteen stop consonants: voiceless (\textit{p}), voiced
+(\textit{b}), and voiced aspirated (\textit{bh}), at five places in the mouth.
+Figure~\ref{fig:stops} shows how many roots begin with each.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{stops.pdf}
+  \caption{Roots beginning with each of the fifteen stops.}
+  \label{fig:stops}
+\end{figure}
+
+Only 28 roots begin with \textit{b}, against 133 for \textit{p} and 130 for \textit{bh}.
+At every other place, the voiced stop has at least half as many roots as the aspirate
+(\textit{d} 57 vs.\ \textit{dh} 67; \textit{g} 50 vs.\ \textit{gh} 57). \textit{ĝ} is
+slightly rarer than \textit{b}, at 22, but its whole row is small. The gap at the lips is
+real.
+
+The 28 \textit{b}-roots are also unusual words. Many are \textbf{sound-symbolic}:
+`sheep's bleating', `to bleat', `murmur, babble', `sound of barking', `to chat'. Words
+like these imitate sounds, and often break a language's normal patterns, as English
+\textit{oink} and \textit{zap} do.
+
+\subsection{Which Branches Supply the Evidence}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{branches.pdf}
+  \caption{Share of roots cited in each branch of the family (2,072 roots with evidence).}
+  \label{fig:branches}
+\end{figure}
+
+As Figure~\ref{fig:branches} shows, Germanic (71\%), Balto-Slavic (68\%), and Greek (64\%)
+lead, ahead of Indo-Iranian (57\%).
+Anatolian, the branch of Hittite, is last, at 9\%. Two or three branches per root is most
+common; only 27 roots are cited in all ten.
+
+\section{Discussion}
+
+The claim about \textit{b} holds up: it is far rarer than its neighbors, and the roots
+that do have it look like imitative words. The branch results need more care. Hittite and
+Tocharian were deciphered only in the early 20th century, so their low numbers are no
+surprise. But Germanic's lead may reflect Pokorny himself, a German scholar who cited
+dozens of Germanic dialects. My numbers also cannot tell a branch that \textit{lacks} a
+root from one where Pokorny simply did not cite it.
+
+\textbf{Next steps:} compare these counts with a modern dictionary of PIE, and look at
+which branches appear together in the same roots.
+
+\end{document}
