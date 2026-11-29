@@ -1,0 +1,161 @@
+---
+title: "Project Component 4 — Peer Feedback"
+subtitle: "LIN 301: Computation for Linguists"
+author: "Dr. Andrew M. Byrd"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+fontsize: 12pt
+---
+
+## Overview
+
+**Draft due:** Monday, December 7, 2026, at the start of class\
+**Feedback due:** Wednesday, December 9, 2026, 11:59pm\
+**Weight:** 5% of your final grade
+
+Your final project has two parts (Component 5): a **project page** on your website, and a **2-page summary** of your project, written in LaTeX and linked at the top of that page. Before you finish them, you'll trade drafts with a classmate. Each of you reads the other's draft carefully, and writes specific, useful feedback.
+
+Giving good feedback is a skill, just like writing code. You'll practice reading someone else's work as a *general reader* would: Is the question clear? Can I follow what they did? Do the charts make sense on their own? You'll also find that reading someone else's draft is one of the best ways to see what's missing from your own.
+
+By the end, you should have:
+
+1.  A **draft** of your project page and summary, online, by the start of class on Monday, December 7.
+2.  Written **feedback** on your partner's draft.
+3.  A short **plan** for what you'll change, based on the feedback you got.
+
+All three go in one file, `project4_lastname_firstname.md`, in your `course_project` folder.
+
+------------------------------------------------------------------------
+
+## Step 1: Post Your Draft (by Monday, December 7)
+
+Your draft doesn't need to be finished, but it needs to be **real**: something a reader can actually react to. By the start of class on Monday, December 7, your website should have:
+
+-   **A project page** (your *Research* page from HW 8) with at least:
+    -   your question(s) and your data;
+    -   your methods, in a few sentences;
+    -   at least one chart from Component 3, with a sentence or two about what it shows.
+-   **A draft of your 2-page summary**, as a PDF, linked at the top of that page. At least the title, abstract, and introduction should be written; the rest can be notes or headings. It has to compile (we'll learn LaTeX in class on November 30–December 4).
+
+Commit and push, check that the page and the PDF open at `https://your-username.github.io`, and bring the link to class.
+
+::: callout-tip
+## See a model
+
+My own finished project page is online: [Dr. Byrd's research page](https://winjapati.github.io/courses/301/byrd_quarto/docs/research.html). Your draft can be much rougher than this.
+:::
+
+## Step 2: Read Your Partner's Draft (December 7–9)
+
+You'll get a partner in class on Monday. Open their project page and their PDF, and read both all the way through **before** you write anything. Read as someone outside this class would: a friend, a family member, a linguist who doesn't code.
+
+Then use the questions below. You don't need to answer every one, but your feedback should cover **both** the page and the summary.
+
+### The project page
+
+-   **Question:** Can you say, in one sentence, what they wanted to find out?
+-   **Data:** Do you know what the data is, where it came from, and how big it is?
+-   **Methods:** Could you explain to someone else what they did? Is there jargon that needs a definition?
+-   **Charts:** Does each chart have a title and axis labels? Can you read it without the text? Does the text say what it shows?
+-   **Results:** What's the main finding? Is it easy to find?
+-   **Links:** Do all the links work? Does the page work on a narrow screen (or your phone)?
+
+### The summary
+
+-   **Length and shape:** Is it 2 pages or less? Does it have a title, an abstract, and clear sections?
+-   **Audience:** Would a reader outside linguistics follow it? Which sentence lost you, if any?
+-   **Figures:** Is there a figure, with a caption? Does the text refer to it (*Figure 1 shows...*)?
+-   **Match:** Does the summary say the same thing as the page? Any numbers that don't match?
+-   **Mechanics:** Any typos, missing symbols (empty boxes where IPA should be), or LaTeX errors showing on the page?
+
+## Step 3: Write Your Feedback
+
+In your `project4_lastname_firstname.md` file, write your feedback in three parts:
+
+1.  **Two things that work well**, and why. Be specific: not "nice chart," but "your bar chart of verb types is easy to read because you sorted the bars."
+2.  **Three specific suggestions.** For each one, say **where** (the page or the summary, and which section or figure), **what** the problem is, and **what** you'd try instead.
+3.  **One question** you still have about their project, as a reader.
+
+Be honest and kind. "I got lost in the Methods paragraph, at the sentence about lemmas: what's a lemma?" helps your partner. "Confusing" doesn't.
+
+Then **send your partner the link** to your file on GitHub (by email, or Canvas message), by the end of class on Wednesday, December 9, so they have time to read it.
+
+## Step 4: Plan Your Revisions
+
+Read the feedback your partner gave you. At the end of your file, write **3–5 bullet points**: what you'll change for Component 5, and why. If you decide **not** to take a suggestion, that's fine: say why in one sentence.
+
+------------------------------------------------------------------------
+
+## Deliverables
+
+Copy this template into `project4_lastname_firstname.md`, and fill it in:
+
+``` markdown
+# Component 4: Peer Feedback
+
+## My Draft
+
+- Project page: https://your-username.github.io/research.html
+- Summary (PDF): https://your-username.github.io/...
+- My partner: Firstname Lastname
+
+## Feedback for My Partner
+
+### What Works Well
+
+1. ...
+2. ...
+
+### Suggestions
+
+1. **Where:** ... **Problem:** ... **Try:** ...
+2. ...
+3. ...
+
+### A Question
+
+...
+
+## My Revision Plan
+
+- ...
+- ...
+- ...
+```
+
+Your file is a **Markdown** file, so it shows up nicely formatted on GitHub: `#` makes a heading, `-` a bullet, and `**...**` bold.
+
+::: callout-note
+## Using AI
+
+Per the syllabus, you may use GenAI on the final project. **Not here, though:** your feedback has to be your own reading of your partner's work. You can use AI later, when you revise your own draft (Component 5), as long as you say how.
+:::
+
+------------------------------------------------------------------------
+
+## Submission
+
+1.  **Push your file.** Stage, commit, and push `project4_lastname_firstname.md` to your `LIN_301` repo, in your `course_project` folder.
+2.  **Get its GitHub address.** Click on the file on GitHub, and copy the address:
+
+    ```
+    https://github.com/your-username/LIN_301/blob/main/course_project/project4_lastname_firstname.md
+    ```
+
+3.  **Submit that link on Canvas.**
+4.  Be sure to replace "lastname_firstname" with your actual last and first name.
+
+------------------------------------------------------------------------
+
+## Grading Rubric (100 pts total)
+
+| Criteria | Points |
+|---------------------------------------------------|:-----------------:|
+| **Draft:** project page online by the start of class on 12/7, with question, data, methods, and at least one chart; summary PDF drafted (at least title, abstract, introduction), compiles, and is linked at the top of the page | 25 |
+| **Feedback on the page:** covers the project page (question, data, methods, charts, results, links) | 20 |
+| **Feedback on the summary:** covers the summary (length and shape, audience, figures, match with the page, mechanics) | 15 |
+| **Quality of feedback:** two strengths and three suggestions, each saying where, what, and what to try; one question; honest and respectful | 20 |
+| **Revision plan:** 3–5 concrete changes, each tied to feedback you received; reasons given for any suggestion you won't take | 15 |
+| **Presentation:** file named correctly, template headings used, pushed to `course_project`, link sent to partner and submitted on Canvas | 5 |
