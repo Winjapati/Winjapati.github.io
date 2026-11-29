@@ -1,0 +1,336 @@
+---
+title: "Computation for Linguists"
+subtitle: "LaTeX, Day 1: The Basics"
+date: "November 30, 2026"
+author: "Dr. Andrew M. Byrd"
+format:
+  revealjs:
+    css: header_shrink.css
+    theme: beige
+    slide-number: true
+    center: true
+    toc: true
+    toc-title: "Plan for the Day"
+    toc-depth: 1
+editor: source
+---
+
+# What's LaTeX?
+
+## LaTeX
+
+![](2_latex_glove.jpeg){fig-alt="A latex glove." fig-align="center"}
+
+## LaTeX
+
+\[ˈle͡ɪ.tʰɛk̚\] (most common); also \[ˈlɑ.tʰɛk̚\], \[lɑ.ˈtʰɛk̚\], \[lɑ.ˈtʰɛx\]
+
+but **NOT**
+
+![](2_latex_glove.jpeg){fig-align="center"}
+
+## You Already Know a Markup Language
+
+-   HTML adds instructions to text: "this is a heading," "this is a list."
+-   **LaTeX** does the same thing, but for **printed pages**: papers, handouts, dissertations.
+-   It's free, and linguists love it for:
+    -   IPA and other scripts
+    -   glosses, phonological rules, and trees
+    -   knowing *exactly* where everything on the page will go
+
+## The Next Three Classes
+
+-   **Today:** the basics of LaTeX
+-   **Wednesday:** LaTeX for linguists: IPA, glosses, rules, and trees
+-   **Friday:** LaTeX *and* Python, together in one `.qmd` file
+
+## Getting Set Up: Overleaf
+
+-   **Overleaf** is a website where you write LaTeX, and it makes the PDF for you. Nothing to install!
+-   Go to [overleaf.com](https://www.overleaf.com), and make a free account.
+-   Download [`hatter_paper.zip`](hatter_paper.zip). Don't unzip it!
+-   In Overleaf: **New Project → Upload Project**, and choose `hatter_paper.zip`.
+
+## Meet Dr. Hatter's Paper
+
+-   On the left: the **code**, in `main.tex`. On the right: the **PDF**.
+-   Press **Recompile**: LaTeX reads the code, and makes the PDF.
+-   Find *Where Is the Tea?* in both.
+
+## How Today Works
+
+-   We'll walk through Dr. Hatter's paper together, one piece at a time.
+-   After every few pieces, you add them to **your own** paper.
+-   By the end of class, you'll have a short paper about your final project.
+
+# The Shape of a `.tex` File
+
+## The Preamble and the Document
+
+``` latex
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\title{Where Is the Tea?}
+
+\begin{document}
+\maketitle
+...
+\end{document}
+```
+
+-   The **preamble** sets things up: the kind of document, the packages, the title.
+-   The **document** is what you see.
+-   Like `<head>` and `<body>` in HTML!
+
+## Printing the Title
+
+-   `\title`, `\author`, and `\date` go in the **preamble**: they only *store* the information.
+-   `\maketitle` goes in the **document**: it's what actually *prints* it.
+-   Let's try it: delete `\maketitle` from Dr. Hatter's paper, and Recompile.
+
+## Comments
+
+``` latex
+% Page size and margins
+\usepackage[margin=1in]{geometry}
+```
+
+-   Anything after a `%` is a **comment**: LaTeX ignores it.
+-   Like `#` in Python, and `<!-- -->` in HTML.
+
+## Activity: Start Your Paper
+
+-   In Overleaf: **New Project → Blank Project**. Call it `301-LaTeX-practice`.
+-   Delete what Overleaf put there, and type in a preamble and a document, **by hand**:
+    -   `\documentclass{article}`
+    -   a title, an author, and a date, printed with `\maketitle`
+    -   at least one comment
+-   Recompile!
+
+# Commands, Options, and Environments
+
+## Commands
+
+-   Things that begin with `\` are **commands**.
+-   Some take no argument (they're *avalent*, if you will): `\today`, `\maketitle`
+-   Most take one or more arguments in `{ }` (like *intransitives*, *transitives*...): `\section{Results}`, `\textit{tea}`
+-   One of the most common reasons LaTeX breaks: a `{` that never gets its `}`!
+
+## Options
+
+``` latex
+\documentclass[12pt,letterpaper]{article}
+```
+
+-   Some commands take **options**, in `[ ]`, *before* the argument.
+-   Options are, well, optional: `\documentclass{article}` works too.
+-   Let's try it: change `12pt` to `10pt` in Dr. Hatter's paper, and Recompile.
+
+## Environments
+
+``` latex
+\begin{itemize}
+  \item Python
+  \item pandas
+\end{itemize}
+```
+
+-   An **environment** has a `\begin` and an `\end`, and holds a chunk of the document.
+-   `document`, `abstract`, `enumerate`, `itemize`, `table`, `tabular`, `figure`...
+
+## LaTeX vs. HTML {.smaller}
+
+| HTML | LaTeX |
+|---|---|
+| `<head>` | the preamble |
+| `<body>` | `\begin{document}` ... `\end{document}` |
+| `<em>tea</em>` | `\textit{tea}` |
+| `<strong>only</strong>` | `\textbf{only}` |
+| `<ul>`, `<li>` | `\begin{itemize}`, `\item` |
+| `<ol>`, `<li>` | `\begin{enumerate}`, `\item` |
+| `<!-- comment -->` | `% comment` |
+
+## Activity: Add to Your Paper
+
+-   Give `\documentclass` at least one option: `12pt`, `letterpaper`...
+-   Add an `abstract` environment: two or three sentences about your final project.
+-   Add a paragraph that uses `\textit{ }` or `\textbf{ }`.
+-   Add a list (`itemize` or `enumerate`): the tools you used.
+-   Recompile!
+
+# When Things Break
+
+## Reading an Error
+
+-   When something breaks, Overleaf shows a red number next to **Recompile**. Click it!
+-   Each error tells you **what** went wrong, and the **line** where LaTeX noticed it.
+-   LaTeX notices a problem *after* it happens: the real mistake is often on that line, or **just before** it.
+-   Fix the **first** error first. One mistake can cause a whole list of errors after it.
+
+## Common Errors {.smaller}
+
+| You... | Overleaf says... |
+|---|---|
+| forgot a `}`: `\textit{tea` | *File ended while scanning use of `\textit`* |
+| misspelled a command: `\sectoin` | *Undefined control sequence* |
+| deleted `\end{document}` | *Emergency stop* |
+| typed a bare `&` | *Misplaced alignment tab character &* |
+| typed `\date{today}` | no error: the date just says *today* |
+
+## Special Characters {.smaller}
+
+| To get... | Type... | Because... |
+|---|---|---|
+| % | `\%` | `%` starts a comment |
+| & | `\&` | `&` separates table columns |
+| $ | `\$` | `$` starts math |
+| # | `\#` | `#` is used inside command definitions |
+| _ | `\_` | `_` is a subscript, in math |
+| { } | `\{ \}` | `{ }` hold arguments |
+
+-   A bare `%` won't give an error: it silently turns the rest of the line into a comment!
+-   And `~`? It's a space that never breaks across lines: `Section~\ref{sec:methods}`
+
+## Activity: Break Your Paper
+
+-   Make **one** of the mistakes from the table in your paper. Recompile.
+-   Click the red number. Does the message match the table? Which line does it point to?
+-   Fix it, and Recompile.
+-   Then: add a sentence with a percentage in it, like *about 63\% of my data*.
+
+# Sections and References
+
+## Sections
+
+``` latex
+\section{Data and Methods}
+\subsection{The Text}
+```
+
+-   `\section`, `\subsection`, `\subsubsection`: LaTeX numbers them for you.
+-   `\tableofcontents` builds the Contents list from them.
+
+## Labels and References
+
+``` latex
+\section{Results}
+\label{sec:results}
+...
+My results are in Section~\ref{sec:results}.
+```
+
+-   `\label{ }` gives something a **name**; `\ref{ }` prints its **number**.
+-   **Never** type a section or table number yourself: move things around, and LaTeX renumbers everything.
+-   A bit like a variable in Python: you use the **name**, and LaTeX fills in the **value**.
+
+## Watch It Renumber
+
+-   In Dr. Hatter's paper, move the whole *Discussion* section above *Results*. Recompile.
+-   The section numbers change, and so does every `\ref` in the text.
+-   (Undo it!)
+
+## Footnotes and Links
+
+``` latex
+I counted every \textit{tea}.\footnote{Including \textit{teapot}.}
+The text is from \href{https://www.gutenberg.org}{Project Gutenberg}.
+```
+
+-   `\footnote{ }`: LaTeX numbers the footnote, and puts it at the bottom of the page.
+-   `\href{url}{text}`: a clickable link (from the `hyperref` package, in the preamble).
+
+## Activity: Add to Your Paper
+
+-   At least two sections (Introduction, Data, Results...) and one subsection
+-   A table of contents
+-   A sentence that refers to one of your sections with `\ref`
+-   A footnote, and a link (add `\usepackage{hyperref}` to your preamble)
+
+# Tables and Figures
+
+## Tables
+
+``` latex
+\begin{tabular}{lrr}
+  \hline
+  Chapter & \textit{tea} & \textit{Hatter} \\
+  \hline
+  7  & 12 & 33 \\
+  11 & 5  & 21 \\
+  \hline
+\end{tabular}
+```
+
+-   `{lrr}`: three columns, aligned **l**eft, **r**ight, **r**ight; `|` adds a line between columns.
+    - what if you want your column to be centered?
+-   `&` separates the **columns**; `\\` ends a **row**; `\hline` draws a line.
+-   Like a list of lists, or an HTML `<table>`, built row by row.
+
+## Tables and Figures Float
+
+``` latex
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.25\textwidth]{teacup.png}
+  \caption{A teacup.}
+  \label{fig:teacup}
+\end{figure}
+```
+
+-   `table` and `figure` hold a caption and a label, and **float**: LaTeX moves them to where they fit best.
+-   `[h]` asks for *here*, if possible. LaTeX may say no!
+-   `width=0.25\textwidth`: a quarter of the width of the text. 
+    - Change it to `0.5` -- what do you think happens?
+
+## Activity: Add to Your Paper
+
+-   A `table` of some of **your** results from Component 3, with a `\caption` and a `\label`
+-   A sentence that refers to your table with `\ref`
+
+## Check Your Work {.smaller}
+
+Your paper should have:
+
+-   a `\documentclass` with an option; a title, author, and date, printed with `\maketitle`
+-   an abstract, a list, and at least one comment
+-   two sections, a subsection, and a table of contents
+-   a table of your results, with a caption and a label, and a `\ref` to it
+-   a footnote, and a link
+
+Then: Recompile with zero errors, trade with a neighbor, and go down the list. **Menu → Download → PDF**: there's your paper!
+
+## If You Finish Early {.smaller}
+
+1.  Add your chart from Component 3 as a figure, with a caption and a label. (Upload the image to your project first.)
+2.  Change `article` to `report`, and Recompile. What's different?
+3.  Make your table look like Dr. Hatter's, but with a line between every column, and every row.
+
+## If You Finish Early: Possible Answer {.smaller}
+
+``` latex
+\begin{tabular}{|l|r|r|}
+  \hline
+  Chapter & \textit{tea} & \textit{Hatter} \\
+  \hline
+  1  & 1  & 0  \\
+  \hline
+  6  & 0  & 2  \\
+  \hline
+\end{tabular}
+```
+
+-   With `report`, the title gets its own page, and the abstract does too.
+
+# Looking Ahead
+
+## What Did We Learn Today?
+
+-   A `.tex` file has a **preamble** and a **document**.
+-   **Commands** (`\textit{ }`), **options** (`[12pt]`), and **environments** (`\begin` ... `\end`)
+-   Read the **first** error first. Watch out for `%`, `&`, `$`, and missing `}`!
+-   `\section`, `\tableofcontents`, and `\label` + `\ref`: LaTeX does the numbering.
+-   `tabular`: `&` for columns, `\\` for rows
+
+## Wednesday
+
+-   LaTeX for linguists: IPA, glosses, phonological rules, tableaux, and trees
