@@ -1,0 +1,152 @@
+---
+title: "Project Component 5 — Final Report & Summary"
+subtitle: "LIN 301: Computation for Linguists"
+author: "Dr. Andrew M. Byrd"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+fontsize: 12pt
+---
+
+## Overview
+
+**Due:** Wednesday, December 16, 2026, 11:59pm\
+**Weight:** 10% of your final grade
+
+This is the end of your project. You'll present it to the world in two forms:
+
+1.  A **project page** on your website: your question, data, methods, results, and what they mean, with polished charts and links to your code.
+2.  A **2-page summary**, written in LaTeX, for a general audience. You'll post the PDF on your website and link it at the **top** of your project page.
+
+Both are written for someone **outside this class**: a friend, a future employer, a linguist who doesn't code. They should be able to understand what you did and why it's interesting, without reading your code.
+
+By the end, you should have:
+
+1.  A finished project page at `https://your-username.github.io`.
+2.  A 2-page summary: the `.pdf`, its `.tex` file, and any figures it uses, on your website.
+3.  A final, polished version of your analysis code, `project5_lastname_firstname.qmd`, in your `course_project` folder.
+4.  A short note on what you changed after peer feedback.
+
+::: callout-tip
+## See a model
+
+My own finished project is online:
+
+-   **Project page:** [Dr. Byrd's research page](https://winjapati.github.io/courses/301/byrd_quarto/docs/research.html)
+-   **2-page summary:** [PDF](https://winjapati.github.io/courses/301/byrd_quarto/docs/summary/byrd_iew_summary.pdf) and [LaTeX source](https://winjapati.github.io/courses/301/byrd_quarto/docs/summary/byrd_iew_summary.tex)
+
+You can open my `.tex` file in Overleaf and see how every part of the PDF was made. As always, my data is unusual: focus on the shape, not the details.
+:::
+
+------------------------------------------------------------------------
+
+## Instructions
+
+### 1. Revise Your Analysis
+
+Start from your Component 3 `.qmd`, your feedback from me on Component 3, and your revision plan from Component 4. Save a copy as `project5_lastname_firstname.qmd`, and make it your **final** analysis:
+
+-   Fix anything I flagged in Component 3.
+-   Take out dead ends: code that doesn't lead to a result you report.
+-   Make sure every chart has a title, axis labels with units, and readable labels.
+-   Add short comments (`#`) and text, so a reader can follow each step.
+-   It must **render from top to bottom without errors**.
+
+You don't need new analyses. But if your Component 3 results raised a question you can answer with a little more code, this is the place to do it.
+
+### 2. Finish Your Project Page
+
+Your project page is the *Research* page on the website you built in HW 8. It should have these sections, in your own words:
+
+| Section | What it says |
+|-----------------------|-------------------------------------------------|
+| **The Question** | What you wanted to find out, and why it's interesting. Assume your reader isn't a linguist. |
+| **The Data** | What your data is, where it came from, and how big it is (how many texts, words, rows...). |
+| **Methods** | What you did, in plain words: how you cleaned the data, what you counted or compared, which tools you used. A short piece of your most important code is welcome. |
+| **Results** | At least **two** charts or tables, each with a sentence or two saying what it shows. |
+| **What It Means** | Your main finding; whether it matched what you expected; what your results *can't* tell you; what you'd do next. |
+| **Code** | Links to your Components 1–3 and your final `project5_lastname_firstname.qmd` (or `.html`) on GitHub. |
+
+Save your charts as image files (`plt.savefig("figures/chart_name.png")`, as in Component 3), copy them into your website's folder, and put them on the page.
+
+::: callout-warning
+## Copyright, again
+
+The same rules as Components 2 and 3 apply. Your page and summary should show counts, charts, and short examples, never long stretches of a copyrighted text.
+:::
+
+### 3. Write Your 2-Page Summary
+
+Write your summary in **Overleaf**, as we did in class on November 30–December 4. Your summary needs:
+
+-   a title, your name, and a date, printed with `\maketitle`;
+-   an **abstract** of 3–5 sentences;
+-   sections: **Introduction**, **Data and Methods**, **Results**, **Discussion** (you can add subsections);
+-   at least **one figure** (a chart from your project), with a `\caption` and a `\label`, referred to in the text with `\ref`;
+-   a link to your project page, with `\href`;
+-   **2 pages or less**, with body text at 11pt or 12pt and 1-inch margins. Don't shrink the text or margins to fit: cut words instead.
+
+If your project uses IPA or another script, compile with **XeLaTeX**, and use `fontspec` with a font like Charis SIL, as we did in class.
+
+The summary isn't a shorter copy of your page. It's a short **paper**: it tells the whole story from question to finding, in full sentences, in two pages.
+
+### 4. Post the Summary and Link It
+
+1.  In Overleaf, **Menu → Download → PDF**. Then **Menu → Download → Source**, to get your `.tex` file and figures as a `.zip`.
+2.  Make a `summary` folder in your website's folder, and put the PDF, the `.tex` file, and the figures in it.
+3.  At the **top** of your project page, link the PDF:
+    -   **Quarto (Path A):** `[My 2-page summary (PDF)](summary/my_summary.pdf)`, then `quarto render`.
+    -   **HTML (Path B):** `<a href="summary/my_summary.pdf">My 2-page summary (PDF)</a>`
+4.  Commit, push, and **click the link on your live site** to make sure it opens.
+
+### 5. Say What You Changed
+
+At the end of your `project5_lastname_firstname.qmd`, add a short section, **Revisions**: 3–5 bullet points on what you changed after peer feedback (Component 4) and my comments on Component 3.
+
+::: callout-note
+## Using AI
+
+Per the syllabus, you're allowed to use GenAI on the final project. If you do, add a short note at the end of your `.qmd` saying what you used and how (e.g., "Used ChatGPT to fix a LaTeX error in my figure"). Your page and summary must still be **true** and in **your own words**, and every number in them must come from your own code.
+:::
+
+------------------------------------------------------------------------
+
+## Deliverables
+
+**On your website** (`your-username.github.io` repo):
+
+1.  Your finished project page
+2.  A `summary` folder with your summary `.pdf`, `.tex`, and figures
+3.  A link to the PDF at the top of your project page
+
+**In your `course_project` folder** (`LIN_301` repo):
+
+1.  `project5_lastname_firstname.qmd`, your final code, with a **Revisions** section
+2.  `project5_lastname_firstname.html`, the rendered version
+
+------------------------------------------------------------------------
+
+## Submission
+
+1.  **Render and push both repos:** your website (`quarto render` first, for Path A) and your `LIN_301` repo.
+2.  **Check everything live:** open your project page, click every link, open the PDF, and make your browser narrow.
+3.  **Submit two links on Canvas:**
+    -   your project page: `https://your-username.github.io/research.html`
+    -   your code: `https://github.com/your-username/LIN_301/tree/main/course_project`
+4.  Be sure to replace "lastname_firstname" with your actual last and first name in your filenames.
+
+------------------------------------------------------------------------
+
+## Grading Rubric (100 pts total)
+
+| Criteria | Points |
+|---------------------------------------------------|:-----------------:|
+| **Question & Data:** clear question, explained for a general reader; data described (what, where from, how big) | 10 |
+| **Methods & Code:** methods explained in plain words; final `.qmd` renders without errors, with dead ends removed and steps commented; code linked from the page | 20 |
+| **Results:** at least two polished charts or tables (titles, labeled axes, readable labels), each explained in the text | 20 |
+| **What It Means:** main finding, expectations, limits, and next steps, discussed thoughtfully | 10 |
+| **Summary, content:** tells the whole story (question, data, methods, results, discussion) for a general audience, in full sentences | 15 |
+| **Summary, LaTeX:** compiles; 2 pages or less at 11–12pt; `\maketitle`, abstract, sections, a figure with caption, `\label`, and `\ref`, and an `\href` link; `.tex` posted with the PDF | 10 |
+| **Revisions:** changes made in response to peer feedback and Component 3 comments, listed in the Revisions section | 10 |
+| **Presentation:** PDF linked at the top of the page and opens on the live site; all links work; files named correctly; both links submitted | 5 |

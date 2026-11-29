@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Dr.&nbsp;Andrew M. Byrd">
+
+<title>Project Component 5 — Final Report &amp; Summary</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="project5_final_report_files/libs/clipboard/clipboard.min.js"></script>
+<script src="project5_final_report_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="project5_final_report_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="project5_final_report_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="project5_final_report_files/libs/quarto-html/popper.min.js"></script>
+<script src="project5_final_report_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="project5_final_report_files/libs/quarto-html/anchor.min.js"></script>
+<link href="project5_final_report_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="project5_final_report_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="project5_final_report_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="project5_final_report_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="project5_final_report_files/libs/bootstrap/bootstrap-8ef7f15c25545d3c517e7e8a9d9aef98.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#instructions" id="toc-instructions" class="nav-link" data-scroll-target="#instructions">Instructions</a></li>
+  <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
+  <li><a href="#submission" id="toc-submission" class="nav-link" data-scroll-target="#submission">Submission</a></li>
+  <li><a href="#grading-rubric-100-pts-total" id="toc-grading-rubric-100-pts-total" class="nav-link" data-scroll-target="#grading-rubric-100-pts-total">Grading Rubric (100 pts total)</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Project Component 5 — Final Report &amp; Summary</h1>
+<p class="subtitle lead">LIN 301: Computation for Linguists</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Dr.&nbsp;Andrew M. Byrd </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p><strong>Due:</strong> Wednesday, December 16, 2026, 11:59pm<br>
+<strong>Weight:</strong> 10% of your final grade</p>
+<p>This is the end of your project. You’ll present it to the world in two forms:</p>
+<ol type="1">
+<li>A <strong>project page</strong> on your website: your question, data, methods, results, and what they mean, with polished charts and links to your code.</li>
+<li>A <strong>2-page summary</strong>, written in LaTeX, for a general audience. You’ll post the PDF on your website and link it at the <strong>top</strong> of your project page.</li>
+</ol>
+<p>Both are written for someone <strong>outside this class</strong>: a friend, a future employer, a linguist who doesn’t code. They should be able to understand what you did and why it’s interesting, without reading your code.</p>
+<p>By the end, you should have:</p>
+<ol type="1">
+<li>A finished project page at <code>https://your-username.github.io</code>.</li>
+<li>A 2-page summary: the <code>.pdf</code>, its <code>.tex</code> file, and any figures it uses, on your website.</li>
+<li>A final, polished version of your analysis code, <code>project5_lastname_firstname.qmd</code>, in your <code>course_project</code> folder.</li>
+<li>A short note on what you changed after peer feedback.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>See a model
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>My own finished project is online:</p>
+<ul>
+<li><strong>Project page:</strong> <a href="https://winjapati.github.io/courses/301/byrd_quarto/docs/research.html">Dr.&nbsp;Byrd’s research page</a></li>
+<li><strong>2-page summary:</strong> <a href="https://winjapati.github.io/courses/301/byrd_quarto/docs/summary/byrd_iew_summary.pdf">PDF</a> and <a href="https://winjapati.github.io/courses/301/byrd_quarto/docs/summary/byrd_iew_summary.tex">LaTeX source</a></li>
+</ul>
+<p>You can open my <code>.tex</code> file in Overleaf and see how every part of the PDF was made. As always, my data is unusual: focus on the shape, not the details.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="instructions" class="level2">
+<h2 class="anchored" data-anchor-id="instructions">Instructions</h2>
+<section id="revise-your-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="revise-your-analysis">1. Revise Your Analysis</h3>
+<p>Start from your Component 3 <code>.qmd</code>, your feedback from me on Component 3, and your revision plan from Component 4. Save a copy as <code>project5_lastname_firstname.qmd</code>, and make it your <strong>final</strong> analysis:</p>
+<ul>
+<li>Fix anything I flagged in Component 3.</li>
+<li>Take out dead ends: code that doesn’t lead to a result you report.</li>
+<li>Make sure every chart has a title, axis labels with units, and readable labels.</li>
+<li>Add short comments (<code>#</code>) and text, so a reader can follow each step.</li>
+<li>It must <strong>render from top to bottom without errors</strong>.</li>
+</ul>
+<p>You don’t need new analyses. But if your Component 3 results raised a question you can answer with a little more code, this is the place to do it.</p>
+</section>
+<section id="finish-your-project-page" class="level3">
+<h3 class="anchored" data-anchor-id="finish-your-project-page">2. Finish Your Project Page</h3>
+<p>Your project page is the <em>Research</em> page on the website you built in HW 8. It should have these sections, in your own words:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 68%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Section</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>The Question</strong></td>
+<td>What you wanted to find out, and why it’s interesting. Assume your reader isn’t a linguist.</td>
+</tr>
+<tr class="even">
+<td><strong>The Data</strong></td>
+<td>What your data is, where it came from, and how big it is (how many texts, words, rows…).</td>
+</tr>
+<tr class="odd">
+<td><strong>Methods</strong></td>
+<td>What you did, in plain words: how you cleaned the data, what you counted or compared, which tools you used. A short piece of your most important code is welcome.</td>
+</tr>
+<tr class="even">
+<td><strong>Results</strong></td>
+<td>At least <strong>two</strong> charts or tables, each with a sentence or two saying what it shows.</td>
+</tr>
+<tr class="odd">
+<td><strong>What It Means</strong></td>
+<td>Your main finding; whether it matched what you expected; what your results <em>can’t</em> tell you; what you’d do next.</td>
+</tr>
+<tr class="even">
+<td><strong>Code</strong></td>
+<td>Links to your Components 1–3 and your final <code>project5_lastname_firstname.qmd</code> (or <code>.html</code>) on GitHub.</td>
+</tr>
+</tbody>
+</table>
+<p>Save your charts as image files (<code>plt.savefig("figures/chart_name.png")</code>, as in Component 3), copy them into your website’s folder, and put them on the page.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Copyright, again
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The same rules as Components 2 and 3 apply. Your page and summary should show counts, charts, and short examples, never long stretches of a copyrighted text.</p>
+</div>
+</div>
+</section>
+<section id="write-your-2-page-summary" class="level3">
+<h3 class="anchored" data-anchor-id="write-your-2-page-summary">3. Write Your 2-Page Summary</h3>
+<p>Write your summary in <strong>Overleaf</strong>, as we did in class on November 30–December 4. Your summary needs:</p>
+<ul>
+<li>a title, your name, and a date, printed with <code>\maketitle</code>;</li>
+<li>an <strong>abstract</strong> of 3–5 sentences;</li>
+<li>sections: <strong>Introduction</strong>, <strong>Data and Methods</strong>, <strong>Results</strong>, <strong>Discussion</strong> (you can add subsections);</li>
+<li>at least <strong>one figure</strong> (a chart from your project), with a <code>\caption</code> and a <code>\label</code>, referred to in the text with <code>\ref</code>;</li>
+<li>a link to your project page, with <code>\href</code>;</li>
+<li><strong>2 pages or less</strong>, with body text at 11pt or 12pt and 1-inch margins. Don’t shrink the text or margins to fit: cut words instead.</li>
+</ul>
+<p>If your project uses IPA or another script, compile with <strong>XeLaTeX</strong>, and use <code>fontspec</code> with a font like Charis SIL, as we did in class.</p>
+<p>The summary isn’t a shorter copy of your page. It’s a short <strong>paper</strong>: it tells the whole story from question to finding, in full sentences, in two pages.</p>
+</section>
+<section id="post-the-summary-and-link-it" class="level3">
+<h3 class="anchored" data-anchor-id="post-the-summary-and-link-it">4. Post the Summary and Link It</h3>
+<ol type="1">
+<li>In Overleaf, <strong>Menu → Download → PDF</strong>. Then <strong>Menu → Download → Source</strong>, to get your <code>.tex</code> file and figures as a <code>.zip</code>.</li>
+<li>Make a <code>summary</code> folder in your website’s folder, and put the PDF, the <code>.tex</code> file, and the figures in it.</li>
+<li>At the <strong>top</strong> of your project page, link the PDF:
+<ul>
+<li><strong>Quarto (Path A):</strong> <code>[My 2-page summary (PDF)](summary/my_summary.pdf)</code>, then <code>quarto render</code>.</li>
+<li><strong>HTML (Path B):</strong> <code>&lt;a href="summary/my_summary.pdf"&gt;My 2-page summary (PDF)&lt;/a&gt;</code></li>
+</ul></li>
+<li>Commit, push, and <strong>click the link on your live site</strong> to make sure it opens.</li>
+</ol>
+</section>
+<section id="say-what-you-changed" class="level3">
+<h3 class="anchored" data-anchor-id="say-what-you-changed">5. Say What You Changed</h3>
+<p>At the end of your <code>project5_lastname_firstname.qmd</code>, add a short section, <strong>Revisions</strong>: 3–5 bullet points on what you changed after peer feedback (Component 4) and my comments on Component 3.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Using AI
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Per the syllabus, you’re allowed to use GenAI on the final project. If you do, add a short note at the end of your <code>.qmd</code> saying what you used and how (e.g., “Used ChatGPT to fix a LaTeX error in my figure”). Your page and summary must still be <strong>true</strong> and in <strong>your own words</strong>, and every number in them must come from your own code.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="deliverables" class="level2">
+<h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p><strong>On your website</strong> (<code>your-username.github.io</code> repo):</p>
+<ol type="1">
+<li>Your finished project page</li>
+<li>A <code>summary</code> folder with your summary <code>.pdf</code>, <code>.tex</code>, and figures</li>
+<li>A link to the PDF at the top of your project page</li>
+</ol>
+<p><strong>In your <code>course_project</code> folder</strong> (<code>LIN_301</code> repo):</p>
+<ol type="1">
+<li><code>project5_lastname_firstname.qmd</code>, your final code, with a <strong>Revisions</strong> section</li>
+<li><code>project5_lastname_firstname.html</code>, the rendered version</li>
+</ol>
+<hr>
+</section>
+<section id="submission" class="level2">
+<h2 class="anchored" data-anchor-id="submission">Submission</h2>
+<ol type="1">
+<li><strong>Render and push both repos:</strong> your website (<code>quarto render</code> first, for Path A) and your <code>LIN_301</code> repo.</li>
+<li><strong>Check everything live:</strong> open your project page, click every link, open the PDF, and make your browser narrow.</li>
+<li><strong>Submit two links on Canvas:</strong>
+<ul>
+<li>your project page: <code>https://your-username.github.io/research.html</code></li>
+<li>your code: <code>https://github.com/your-username/LIN_301/tree/main/course_project</code></li>
+</ul></li>
+<li>Be sure to replace “lastname_firstname” with your actual last and first name in your filenames.</li>
+</ol>
+<hr>
+</section>
+<section id="grading-rubric-100-pts-total" class="level2">
+<h2 class="anchored" data-anchor-id="grading-rubric-100-pts-total">Grading Rubric (100 pts total)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 72%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Criteria</th>
+<th style="text-align: center;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Question &amp; Data:</strong> clear question, explained for a general reader; data described (what, where from, how big)</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td><strong>Methods &amp; Code:</strong> methods explained in plain words; final <code>.qmd</code> renders without errors, with dead ends removed and steps commented; code linked from the page</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="odd">
+<td><strong>Results:</strong> at least two polished charts or tables (titles, labeled axes, readable labels), each explained in the text</td>
+<td style="text-align: center;">20</td>
+</tr>
+<tr class="even">
+<td><strong>What It Means:</strong> main finding, expectations, limits, and next steps, discussed thoughtfully</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td><strong>Summary, content:</strong> tells the whole story (question, data, methods, results, discussion) for a general audience, in full sentences</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td><strong>Summary, LaTeX:</strong> compiles; 2 pages or less at 11–12pt; <code>\maketitle</code>, abstract, sections, a figure with caption, <code>\label</code>, and <code>\ref</code>, and an <code>\href</code> link; <code>.tex</code> posted with the PDF</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="odd">
+<td><strong>Revisions:</strong> changes made in response to peer feedback and Component 3 comments, listed in the Revisions section</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td><strong>Presentation:</strong> PDF linked at the top of the page and opens on the live site; all links work; files named correctly; both links submitted</td>
+<td style="text-align: center;">5</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
