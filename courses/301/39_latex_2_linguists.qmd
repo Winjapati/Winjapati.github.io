@@ -1,0 +1,298 @@
+---
+title: "Computation for Linguists"
+subtitle: "LaTeX, Day 2: LaTeX for Linguists"
+date: "December 2, 2026"
+author: "Dr. Andrew M. Byrd"
+format:
+  revealjs:
+    css: header_shrink.css
+    theme: beige
+    slide-number: true
+    center: true
+    toc: true
+    toc-title: "Plan for the Day"
+    toc-depth: 1
+editor: source
+---
+
+# Where We Left Off
+
+## Overview of Project
+
+- Website
+- Research Page:
+  - Visuals 
+
+## Recap from Monday
+
+-   A `.tex` file has a **preamble** and a **document**.
+-   **Commands** (`\textit{ }`), **options** (`[12pt]`), and **environments** (`\begin` ... `\end`)
+-   `\label` + `\ref`: LaTeX does the numbering.
+-   Read the **first** error first.
+
+## Today: Why Linguists Use LaTeX
+
+-   IPA, and other scripts
+-   numbered examples, with glosses
+-   phonological rules and OT tableaux
+-   trees
+
+## Meet Dr. Hatter's Squib
+
+-   A **squib** is a very short paper about one small puzzle.
+-   Download [`hatter_squib.zip`](hatter_squib.zip). Don't unzip it!
+-   In Overleaf: **New Project → Upload Project**, and choose `hatter_squib.zip`.
+
+## How Today Works
+
+-   Same as Monday: we'll walk through Dr. Hatter's squib together, one piece at a time.
+-   After every few pieces, you add them to **your own** file.
+
+# Packages and Fonts
+
+## Packages
+
+``` latex
+\usepackage{phonrule}
+\usepackage[table]{xcolor}
+```
+
+-   A **package** adds new commands and environments to LaTeX.
+-   Load it in the **preamble**, with `\usepackage`. Options go in `[ ]`.
+-   Thousands of packages, for free, at [ctan.org](https://ctan.org). Overleaf already has (almost) all of them.
+
+## Packages Can Clash
+
+-   Packages can redefine the same things, so the **order** you load them in can matter.
+-   gb4e changes what `^` and `_` do, and that confuses packages loaded after it.
+-   That's why Dr. Hatter's preamble loads gb4e **last**.
+-   If a package's instructions tell you where to load it, believe them!
+
+## Two Ways to Compile
+
+-   Press **Recompile** on Dr. Hatter's squib. It breaks: *The fontspec package requires either XeTeX or LuaTeX*.
+-   **pdfLaTeX**: Overleaf's default. Old, fast, and only knows a few fonts.
+-   **XeLaTeX**: can use any font, through the `fontspec` package.
+-   Fix: **File → Settings → Compiler → XeLaTeX**, and Recompile.
+
+## IPA
+
+``` latex
+\usepackage{fontspec}
+\setmainfont{Charis SIL}
+...
+My name is pronounced [ˈhæɾɚ] in the United States.
+```
+
+-   `fontspec` + XeLaTeX = type IPA (or Greek, or Japanese...) **directly**: from [ipa.typeit.org](https://ipa.typeit.org), or any IPA keyboard.
+-   But your font has to have the symbols. **Charis SIL** and **Doulos SIL** have every IPA symbol.
+-   Without `\setmainfont{Charis SIL}`, the IPA just **disappears**: *Missing character: There is no ɾ...*
+-   An older way, with pdfLaTeX: the `tipa` package, `\textipa{hE.\textltilde\t{oU}}`. You'll see it in older papers.
+
+## Activity: Start Your File
+
+-   In Overleaf: **New Project → Blank Project**. Call it `301-LaTeX-linguistics`.
+-   Set the compiler to **XeLaTeX**.
+-   Copy Dr. Hatter's **preamble** into it. (Just the preamble!)
+-   Then write the body **by hand**, starting with: your name, in IPA.
+-   Recompile!
+
+# Examples and Glosses
+
+## Numbered Examples
+
+``` latex
+\begin{exe}
+  \ex \phonb{t}{ɾ}{\'{V}}{V}
+  \label{ex:flap}
+\end{exe}
+```
+
+-   `exe` holds examples; each `\ex` is one numbered example.
+-   `xlist` inside an `\ex` makes sub-examples: (3a), (3b)...
+-   `\label` and `\ref` work here too: *as in (\ref{ex:german-good})*
+-   Add an example, and everything after it renumbers, in the examples **and** in the text.
+
+## Interlinear Glosses
+
+``` latex
+\gll Der Hutmacher trinkt Tee.\\
+     the.\textsc{nom} {hat maker} drink.\textsc{3sg} tea\\
+\trans `The Hatter drinks tea.'
+```
+
+-   `\gll`: two lines, each ending in `\\`. Word 1 lines up with gloss 1, word 2 with gloss 2...
+-   `\trans` is the translation.
+
+## Spaces Matter
+
+-   LaTeX splits the lines at **spaces**.
+-   `{hat maker}` is two words, but **one** gloss.
+-   Without the `{ }`: *hat* goes under *Hutmacher*, *maker* under *trinkt*... everything slides over by one.
+
+## The Leipzig Glossing Rules
+
+![](5_leipzig.png){fig-alt="Leipzig, Germany" fig-align="center"}
+
+-   The standard way to gloss: grammatical labels in **small caps** (`\textsc{nom}`), joined to the word with `.` or `-`
+
+## Ungrammatical Examples
+
+``` latex
+\ex[*]{
+\gll Der Hutmacher Tee trinkt.\\
+     the.\textsc{nom} {hat maker} tea drink.\textsc{3sg}\\
+\trans `The Hatter drinks tea.'}
+```
+
+-   `\ex[*]` puts a star in front of the example. (Try `?` or `\#`!)
+-   With the star, the gloss has to go inside `{ }`.
+
+## Activity: Add to Your File
+
+-   A glossed example from a language you know, with small caps and a translation
+-   An ungrammatical example
+-   A sentence that refers to one of your examples with `\ref`
+
+# Rules and Math
+
+## Phonological Rules {.smaller}
+
+| Command | Makes... |
+|---|---|
+| `\phon{A}{B}` | A → B |
+| `\phonl{A}{B}{C}` | A → B / C \_\_ |
+| `\phonr{A}{B}{C}` | A → B / \_\_ C |
+| `\phonb{A}{B}{C}{D}` | A → B / C \_\_ D |
+| `\phonfeat{+voice \\ $-$sonorant}` | a feature matrix, one feature per line |
+
+-   Dr. Hatter's rule (1): `\phonb{t}{ɾ}{\'{V}}{V}`: what changes, what it becomes, what's before, what's after.
+
+## Math Mode
+
+``` latex
+$\forall x\,(\textit{hatter}(x) \rightarrow \textit{mad}(x))$
+```
+
+-   Anything between `$` and `$` is **math mode**.
+-   Greek letters: `$\alpha$`, `$\beta$`; symbols: `$\forall$`, `$\exists$`, `$\rightarrow$`, `$\ast$`
+-   For linguists: semantics, alpha notation, and real minus signs (`$-$`, not `-`)
+
+## A Phonology Puzzle {.smaller}
+
+| [1sg]{.smallcaps} | [2sg]{.smallcaps} | [3sg]{.smallcaps} |
+|---|---|---|
+| pagis | pagat | pak |
+| tabis | tabat | tap |
+| zobis | zobat | zop |
+| bagis | bagat | bag |
+| zudis | zudat | zud |
+
+-   What's the rule? (Hint: why do *pak* and *bag* behave differently?)
+
+## Activity: Add to Your File
+
+-   The rule for the puzzle, with `phonrule`, inside a numbered example
+-   Use `\phonfeat` and math mode for at least one feature
+
+## Puzzle: Possible Answer {.smaller}
+
+-   The 3[sg]{.smallcaps} forms show the **underlying** sounds: /pak/ and /bag/ are different words! Between vowels, /k/, /p/, /t/ become **voiced**:
+
+``` latex
+\phonb{\phonfeat{$-$sonorant}}{[+voice]}{V}{V}
+```
+
+# Tableaux and Trees
+
+## OT Tableaux
+
+``` latex
+\begin{tabular}{|rrl||c|c|c|}
+  \hline
+  \multicolumn{3}{|c||}{/tup/} & NoCoda & Dep-V & Max-C \\
+  \hline\hline
+  b. & \ding{43} & tu & & & $\ast$ \\
+```
+
+-   An OT tableau is just a `tabular`!
+-   `||` and `\hline\hline` make double lines; `\multicolumn{3}{...}{...}` merges three cells
+-   `\cellcolor{lightgray}` (from `xcolor`, with the `table` option), `\ding{43}` (from `pifont`), `$\ast$!` for a fatal violation
+
+## Generating OT Tableaux Easily
+
+https://meluhha.com/tableau/ 
+
+## Generating Trees Online
+
+https://mspeaking.com/syntree
+
+## Trees with `forest`
+
+``` latex
+\begin{forest}
+  [TP
+    [DP\\The Hatter]
+    [T$'$ ... ]
+  ]
+\end{forest}
+```
+
+-   Each `[ ]` is a node. The first thing inside is its label; the `[ ]`s after it are its **children**.
+-   `\\` inside a node starts a new line: `DP\\The Hatter`
+-   Indent it like a nested list, and count your brackets!
+
+## Movement
+
+``` latex
+[DP\\The Hatter, name=SpecTP]
+...
+[DP\\t, name=SpecvP]
+...
+\draw[->] (SpecvP) to[out=south west, in=south] (SpecTP);
+```
+
+-   `name=` gives a node a name.
+-   `\draw[->]` draws an arrow from one named node to another, inside the `forest`.
+
+## Activity: Add to Your File
+
+-   A tree for *That cow can jump over the moon.*
+
+## Tree: Possible Answer {.smaller}
+
+``` latex
+\begin{forest}
+  [TP
+    [DP [D\\That] [NP\\cow]]
+    [T$'$
+      [T\\can]
+      [VP
+        [V\\jump]
+        [PP [P\\over] [DP [D\\the] [NP\\moon]]]
+      ]
+    ]
+  ]
+\end{forest}
+```
+
+## If You Finish Early {.smaller}
+
+1.  Draw a tree for *What did you do?*, with arrows. *What* starts as the object of the verb, and moves to the specifier of CP; *did* starts in T, and moves to C.
+2.  Turn your phonology puzzle into an OT tableau.
+3.  Gloss a sentence from your final project's data.
+
+# Looking Ahead
+
+## What Did We Learn Today?
+
+-   **Packages** add commands; load them in the preamble, and watch the **order**.
+-   **XeLaTeX** + `fontspec` + a font like Charis SIL = IPA typed straight in
+-   `gb4e`: numbered examples, glosses (`\gll`, `\trans`), and stars
+-   `phonrule` for rules; **math mode** for α, ∀, and friends
+-   An OT tableau is a `tabular`; trees and movement with `forest`
+
+## Friday
+
+-   LaTeX **and** Python, in one `.qmd` file
+-   Before class: in the terminal, run `quarto install tinytex`.
