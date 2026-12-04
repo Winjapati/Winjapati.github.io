@@ -1,0 +1,432 @@
+---
+title: "Computation for Linguists"
+subtitle: "Working with Python and LaTeX in the Same File"
+date: "December 4, 2026"
+author: "Dr. Andrew M. Byrd"
+format:
+  revealjs:
+    css: header_shrink.css
+    theme: beige
+    slide-number: true
+    center: true
+    toc: true
+    toc-title: "Plan for the Day"
+    toc-depth: 1
+editor: source
+---
+
+# Where We Left Off
+
+## Recap from Wednesday
+
+-   **Packages** add commands: `gb4e`, `phonrule`, `forest`...
+-   **XeLaTeX** + `fontspec` + Charis SIL = IPA
+-   Numbered examples, glosses, rules, tableaux, and trees
+
+## Two Tools, Two Jobs
+
+-   All semester, we've used **Python** to do analysis: finding, cleaning, counting.
+-   This week, we've learned **LaTeX** to write reports: tables, examples, rules, trees.
+-   Today: we're going to see how to make a single `.qmd` file which does **both**. Python finds the data, and then **writes the LaTeX** for your paper.
+-   This may be overkill, but it does show you a way to integrate the two.
+
+## Meet Dr. Hatter's Analysis
+
+-   Download [`hatter_analysis.zip`](hatter_analysis.zip), and unzip it into `classwork/day_40/`.
+-   You should have `hatter_analysis.qmd` and a `fonts/` folder, **right inside** `day_40/`.
+-   There are two demos in the `.qmd`: **plurals** (morphophonology) and **trees** (syntax), both from *Alice*.
+-   Here's what it should look like when it's done: [`hatter_analysis_compiled.pdf`](hatter_analysis_compiled.pdf)
+
+## Before Anything Else: Setup
+
+1.  Check that `alice.txt` is in your `data/gutenberg/` folder.
+2.  In the terminal (Mac: use `python3`):
+
+``` bash
+quarto install tinytex --no-prompt
+python -c "import nltk; nltk.download('cmudict')"
+```
+
+3.  Install the LaTeX packages. **Windows:**
+
+``` powershell
+& "$env:APPDATA\TinyTeX\bin\windows\tlmgr.bat" install gb4e phonrule forest pgfopts environ elocalloc inlinedef
+```
+
+**Mac:**
+
+``` bash
+~/Library/TinyTeX/bin/universal-darwin/tlmgr install gb4e phonrule forest pgfopts environ elocalloc inlinedef
+```
+
+## Before Anything Else: Render It
+
+`cd` to `classwork/day_40/`, and run:
+
+``` bash
+quarto render hatter_analysis.qmd
+```
+
+-   It's **slow**: spaCy is reading all of *Alice*. Start it now!
+-   *File `something.sty` not found*: install that package, the same way.
+-   *tlmgr not found*: tell me. Your computer may be using a different LaTeX.
+
+## How Today Works
+
+-   While it renders, we'll walk through Dr. Hatter's file, one step at a time.
+-   After each demo, you'll **change** something in her file, and render again.
+-   Unlike Monday and Wednesday, we'll be rendering files **on your own computer**, not in Overleaf. (The file is actually too big for a free Overleaf account.)
+
+# Python Prints LaTeX
+
+## The YAML {.smaller}
+
+``` yaml
+format:
+  pdf:
+    pdf-engine: xelatex
+    mainfont: CharisSIL
+    mainfontoptions:
+      - Path=fonts/
+    include-in-header:
+      text: |
+        \usepackage{phonrule}
+        \usepackage{forest}
+        \usepackage{gb4e}
+```
+
+-   If you look at my course `.qmd` files, you'll see that I typically use `format: html`, but here we're rendering into `pdf`.
+-   `include-in-header` is where the LaTeX packages go: it's the **preamble** from Wednesday. (gb4e still goes last!)
+-   `Path=fonts/`: Charis SIL comes **with** the file (note the `fonts/` folder), so you don't have to install it.
+
+## `output: asis`
+
+```` markdown
+```{python}
+#| output: asis
+print(r"\textit{Tea} is served at \textbf{six}.")
+```
+````
+
+-   Normally, Quarto shows what you `print()` as **output**, in a gray box.
+-   `#| output: asis` means: paste it into the document **as is**.
+-   This allows LaTeX to read it as **code**: *Tea* is served at **six**.
+
+## Raw Strings
+
+``` python
+print("\textit{tea}")      # \t is a TAB!
+print(r"\textit{tea}")     # r"..." means: leave the backslashes alone
+```
+
+-   In Python, a backslash starts a special character: `\t` (tab), `\n` (new line).
+-   LaTeX is **full** of backslashes. So: always use a **raw string**, `r"..."`.
+-   To make a LaTeX line break, `\\`, you need `r" \\"`.
+
+## Quarto Writes a `.tex` File
+
+-   Quarto runs your Python, turns everything into a `.tex` file, and gives it to XeLaTeX.
+-   `keep-tex: true` in the YAML keeps that file. Open `hatter_analysis.tex`!
+-   Find the plural table in it. It's just Wednesday's LaTeX, but **Python** wrote it.
+
+## Turning a `.tex` File into a PDF {.smaller}
+
+`quarto render` does this for you. To compile a `.tex` file **yourself** (after you edit `hatter_analysis.tex`, say), go to its folder in the terminal, and run XeLaTeX.
+
+**Windows:**
+
+``` powershell
+& "$env:APPDATA\TinyTeX\bin\windows\xelatex.exe" hatter_analysis.tex
+```
+
+**Mac:**
+
+``` bash
+~/Library/TinyTeX/bin/universal-darwin/xelatex hatter_analysis.tex
+```
+
+-   The PDF appears in the same folder.
+-   Run it **twice**: the first time, LaTeX finds the `\label`s; the second time, it fills in the `\ref`s. (After one run, you'll see `??`.)
+-   Stuck at a `?` after an error? Type `x` and press Enter, fix the line it names, and run it again.
+
+# Demo 1: Plurals in *Alice*
+
+## The Question
+
+-   The English plural has **three** pronunciations: [s] *cats*, [z] *dogs*, [ɪz] *roses*.
+-   Which one you get depends on the **last sound** of the noun.
+-   Is that true of **every** plural in *Alice*?
+-   We need: (1) the plurals, (2) their pronunciations, (3) a count.
+
+## Step 1: Find the Plurals
+
+``` python
+df = book_to_spacy_df("alice.txt", "alice", nlp)
+
+is_plural = df["morph"].str.contains("Number=Plur")
+plurals = df[(df["pos"] == "NOUN") & is_plural]
+plurals = plurals[plurals["word"] != plurals["lemma"]]
+
+pairs = plurals.groupby(["word", "lemma"]).size().reset_index(name="count")
+```
+
+-   spaCy's **morphology** marks plurals: `Number=Plur`.
+-   The **lemma** of a plural is its singular: *cats* → *cat*.
+-   `.groupby().size()`: each plural **once**, with how often it appears.
+
+## Step 2: The CMU Pronouncing Dictionary
+
+``` python
+from nltk.corpus import cmudict
+cmu = cmudict.dict()
+
+cmu["cups"]     # [['K', 'AH1', 'P', 'S']]
+cmu["roses"]    # [['R', 'OW1', 'Z', 'IH0', 'Z']]
+```
+
+-   About 130,000 English words, in a code called **ARPAbet**.
+-   A **list** of pronunciations, because some words have more than one.
+-   The numbers mark stress: `1` stressed, `0` unstressed.
+
+## Step 3: Which Suffix?
+
+``` python
+def plural_suffix(plural, singular):
+    for p in cmu[plural]:
+        for s in cmu[singular]:
+            if p[:-1] == s and p[-1] == "S":
+                return "s"
+            ...
+    return "irregular"
+```
+
+-   `p[:-1]` is the plural **minus its last sound**. If that's the singular, and the last sound is `S`, the suffix is [s].
+-   A second function, `last_sound()`, sorts each singular: **voiceless**, **voiced**, or **sibilant**.
+
+## Step 4: Count
+
+``` python
+regular = pairs[pairs["suffix"] != "irregular"]
+counts = pd.crosstab(regular["last_sound"], regular["suffix"])
+```
+
+```
+suffix      iz   s    z
+last_sound
+sibilant    21   0    0
+voiced       0   0  153
+voiceless    0  48    0
+```
+
+-   `pd.crosstab()` counts every **combination** of two columns.
+-   Look at all those zeros!
+
+## Step 5: Python Writes the Table {.smaller}
+
+``` python
+print(r"\begin{tabular}{lrrr}")
+print(r"Singular ends in & [s] & [z] & [ɪz] \\")
+for sound in ["voiceless", "voiced", "sibilant"]:
+    row = [sound]
+    for suffix in ["s", "z", "iz"]:
+        row.append(str(counts.loc[sound, suffix]))
+    print(" & ".join(row) + r" \\")
+print(r"\end{tabular}")
+```
+
+-   One `print()` per line of LaTeX. The loop writes **one row per sound**.
+-   `" & ".join(row)`: puts `&` between the cells, just as `tabular` wants.
+-   `counts.loc[sound, suffix]`: one number from the crosstab.
+
+## Step 6: Python Writes the Examples
+
+``` python
+print(r"\begin{exe}")
+print(r"\ex \label{ex:plurals}")
+print(r"\begin{xlist}")
+for suffix in ["s", "z", "iz"]:
+    ...
+    print(r"\ex \textit{" + top["word"] + "} [" + to_ipa(top["word"]) + "]")
+print(r"\end{xlist}")
+print(r"\end{exe}")
+```
+
+-   The most frequent plural with each suffix: *cats* [kæts], *things* [θɪŋz], *inches* [ɪntʃəz].
+-   `to_ipa()` uses a dictionary to turn ARPAbet into **IPA**: `"AE": "æ"`, `"TH": "θ"`...
+
+## The Write-Up
+
+```markdown
+Table \ref{tab:plurals} is about as clean as linguistic data gets.
+```
+
+-   The **text** is written in Markdown, as always, with LaTeX commands like `\ref` mixed in.
+-   The **rules** are written by hand, in a `gb4e` example, as on Wednesday.
+-   The **table** and the **examples** come from Python: if the data change, they change.
+
+## Check Your Data!
+
+*The irregular ones are axes, children, feet, leaves, lives, men, mice...*
+
+-   Most are real irregulars: *feet*, *mice*, *leaves*.
+-   But in *Alice*, *axes* are the kind you chop with. spaCy thinks the singular is *axis*! Remember -- spaCy gives us models of languages, not the "truth".
+
+# Demo 2: Sentences at the Tea Party
+
+## Step 1: Count the Dependencies
+
+``` python
+text = load_text("alice.txt")
+chapters = re.split(r"(?m)^CHAPTER\b.*$", text)[1:]
+tea_party = nlp(chapters[6])      # Chapter 7: Remember, Python counts from 0!
+
+labels = [token.dep_ for token in tea_party if token.is_alpha]
+label_counts = pd.Series(labels).value_counts()
+```
+
+-   We need `token.dep_`, which `book_to_spacy_df()` doesn't keep. So we run spaCy on **one chapter**.
+-   `spacy.explain("nsubj")` → *nominal subject*: the second column of the table.
+
+## Step 2: Python Finds Candidates
+
+``` python
+for sentence in tea_party.sents:
+    words = [token for token in sentence if token.is_alpha]
+    if 4 <= len(words) <= 7 and "Hatter" in sentence.text:
+        print(sentence.text.strip())
+```
+
+-   Python **finds** short sentences about the Hatter.
+-   A human (i.e., you!) **chooses** which ones go in the paper.
+
+## Step 3: Python Writes the Trees
+
+``` python
+chosen = ["The Hatter shook his head mournfully.",
+          "Your hair wants cutting, said the Hatter."]
+
+print(r"\begin{exe}")
+for sentence in chosen:
+    print(r"\ex " + draw_tree(sentence))
+print(r"\end{exe}")
+```
+
+-   `draw_tree()` parses a sentence, and writes it as `forest` code.
+-   `forest_node()` writes one word, and then **calls itself** for each of its dependents.
+-   Each tree is a numbered example, so you can `\ref` it.
+
+## Trees: Things to Notice
+
+-   These are **dependency** trees: each word hangs from its **head**. No NPs or VPs!
+-   The root is a word, usually the verb.
+-   In *Your hair wants cutting, said the Hatter*, the root is *said*: the whole quotation is its `ccomp`.
+-   spaCy can be **wrong**: check every tree before it goes in a paper.
+
+## Activities:
+
+- In the next two slides you've got a couple of activities to do in `hatter_analysis.qmd`. 
+- Each one is a **change** to the file; to see your results, you'll need to **render** it again. 
+
+``` bash
+quarto render hatter_analysis.qmd
+```
+
+- The first render took a while, but the next ones should be faster.
+
+## Activity 1: Change the Plurals
+
+In `hatter_analysis.qmd`:
+
+1.  Add a column to the table for **irregular** plurals. (Hint: use `pairs`, not `regular`.)
+2.  Make the examples show the **least** frequent plural with each suffix instead.
+3.  Render. What changed in the PDF? What stayed the same?
+
+## Activity 1: Change the Plurals (More Details) {.smaller}
+
+In `hatter_analysis.qmd`:
+
+1.  **Step 4:** `crosstab()` only counts `regular`. Change both `regular`s to `pairs`. Render: what new column appears?
+2.  **Step 5:** add that column to the table. You'll need to change three things: `{lrrr}`, the header row, and the list in the `for` loop.
+3.  **Step 6:** find `ascending=False`. What do you think happens if you change it to `True`? Try it.
+4.  Render. What changed in the PDF? What stayed the same?
+
+
+## Activity 2: Change the Trees
+
+In `hatter_analysis.qmd`:
+
+1.  Change the candidates to sentences about **Alice** in Chapter 7.
+2.  Choose two, and draw their trees instead.
+3.  Make the table show the **ten** most frequent dependencies.
+4.  Render.
+
+## Activity 2: Change the Trees (Detailed)
+
+In `hatter_analysis.qmd`:
+
+1.  **Step 2:** change `"Hatter"` to `"Alice"`. Render: which sentences does Python find now?
+2.  **Step 3:** replace the two sentences in `chosen` with two of the new ones. Copy each onto **one line**, and leave out the quotation marks.
+3.  **Step 1:** find `[:8]` in the table chunk, and make it `[:10]`. Don't forget the `\captionof`!
+4.  Render. Look at your trees: did spaCy get them right?
+
+## Activity 1: Possible Answer {.smaller}
+
+``` python
+counts = pd.crosstab(pairs["last_sound"], pairs["suffix"])
+```
+
+``` python
+print(r"\begin{tabular}{lrrrr}")
+print(r"Singular ends in & [s] & [z] & [ɪz] & irregular \\")
+...
+    for suffix in ["s", "z", "iz", "irregular"]:
+```
+
+``` python
+    top = these.sort_values("count", ascending=True).iloc[0]
+```
+
+-   The table gets a fifth column, and the examples change.
+-   The **text** doesn't change, and Table 1 is still Table 1: the `\ref` takes care of it.
+
+## Activity 2: Possible Answer {.smaller}
+
+``` python
+    if 4 <= len(words) <= 7 and "Alice" in sentence.text:
+```
+
+``` python
+chosen = ["A bright idea came into Alice’s head.",
+          "Exactly so, said Alice."]
+```
+
+``` python
+for label in label_counts.index[:10]:
+...
+print(r"\captionof{table}{The ten most frequent dependencies in Chapter 7}")
+```
+
+-   The paragraph after the trees is now **wrong**: it still talks about *your hair wants cutting*. Python rewrites the tables and trees, but not your prose!
+
+## When Things Break {.smaller}
+
+-   *Missing character*: is the `fonts/` folder next to your `.qmd`?
+-   A LaTeX error: open the `.tex` file, and find the line it names.
+-   A `KeyError` from `cmu[...]`: that word isn't in the dictionary.
+-   An empty table: does your book use `CHAPTER`? If not, change `chapter_word` (or the regular expression).
+-   A long book takes spaCy a few minutes. That's normal!
+
+# Looking Ahead
+
+## What Did We Learn Today?
+
+-   One `.qmd` file can do the **analysis** (Python) and the **write-up** (LaTeX).
+-   `#| output: asis` pastes what Python prints straight into the document.
+-   Use **raw strings**, `r"..."`, for LaTeX.
+-   Python writes the parts that come from **data**: tables, examples, trees.
+-   You still have to **check** the data, and **write** the paper.
+
+## Next Week
+
+-   Final project work days!
+-   If you have missing assignments, focus on the project first, homework second.
